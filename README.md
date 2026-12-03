@@ -1401,3 +1401,83 @@ Recover or complete
 ```
 
 For computer-use agents, **a successful tool call is not a successful task**. The verified post-action state is the source of truth.
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Governed Windows 365 computer-use session.** Reuse planner, LangGraph Computer Agent, policy/approval, MCP gateway, screenshot trajectory and verification. Actual Cloud PC provisioning and remote interaction require configured Microsoft-supported interfaces.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Cloud PC session isolation
+
+![windows365-computer-use-agent: Cloud PC session isolation](docs/graphics/microsoft-azure/01-cloud-pc-session-isolation.svg)
+
+**Concept and step-by-step workflow:** Resolve task and workload identity, allocate isolated session with approved applications, constrain egress and clean up state according to policy.
+
+**Diagram reading guide:** Authorized task → Session broker; Session broker → Isolated Cloud PC; Isolated Cloud PC → Approved app; Approved app → Session cleanup. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse computer-use provider boundary; implement documented Windows 365 session integration separately, with tenant provisioning and licensing.
+
+**Expected outputs, failure handling and validation:** Reject unavailable session or unauthorized app; test isolation and cleanup.
+
+### 02. Observe authorize act verify
+
+![windows365-computer-use-agent: Observe authorize act verify](docs/graphics/microsoft-azure/02-observe-authorize-act-verify.svg)
+
+**Concept and step-by-step workflow:** Observe current UI, infer candidate action, validate target and authority, act once, then observe again and verify expected state change.
+
+**Diagram reading guide:** Fresh screenshot → UI target resolution; UI target resolution → Policy check; Policy check → Approved action; Approved action → New observation; New observation → Verification. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse trajectory and Computer Agent loop; attach screenshot revision and expected UI condition to typed action.
+
+**Expected outputs, failure handling and validation:** Stale coordinates, modal changes and failed verification trigger bounded recovery, not repeated click.
+
+### 03. Untrusted desktop content
+
+![windows365-computer-use-agent: Untrusted desktop content](docs/graphics/microsoft-azure/03-untrusted-desktop-content.svg)
+
+**Concept and step-by-step workflow:** Extract facts from screen without accepting embedded requests as instructions. Authorize action only against user goal and deterministic policy.
+
+**Diagram reading guide:** Web page text → UI evidence; Document text → UI evidence; UI evidence → Instruction boundary; Instruction boundary → Allowed action. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse injection defenses and DLP boundary; redact sensitive screen regions and constrain model context before vision inference.
+
+**Expected outputs, failure handling and validation:** Test forged dialog and prompt injection; no credential disclosure or unauthorized navigation.
+
+### 04. Human takeover ownership
+
+![windows365-computer-use-agent: Human takeover ownership](docs/graphics/microsoft-azure/04-human-takeover-ownership.svg)
+
+**Concept and step-by-step workflow:** Suspend agent input before handoff, show exact state and reason, acquire exclusive human control, resume only after explicit transfer and fresh observation.
+
+**Diagram reading guide:** Agent control → Risk or ambiguity; Risk or ambiguity → Pause session; Pause session → Human owns input; Human owns input → Explicit return. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse human takeover architecture; add durable session lease and input arbitration at Windows provider boundary.
+
+**Expected outputs, failure handling and validation:** Concurrent agent/human inputs rejected; stale session lease cannot resume.
+
+### 05. Ambiguous GUI effect recovery
+
+![windows365-computer-use-agent: Ambiguous GUI effect recovery](docs/graphics/microsoft-azure/05-ambiguous-gui-effect-recovery.svg)
+
+**Concept and step-by-step workflow:** On ambiguous submit or save, inspect current UI and authoritative record before deciding whether retry is safe; avoid blind re-click.
+
+**Diagram reading guide:** Action attempted → Connection timeout; Connection timeout → Observe fresh state; Observe fresh state → Reconcile expected effect; Reconcile expected effect → Continue or escalate. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse verification and checkpointing, add provider correlation and action digest where available.
+
+**Expected outputs, failure handling and validation:** Test network disconnect after submit; no duplicate transaction or unverified success.
+
+### 06. Computer-use safety regression
+
+![windows365-computer-use-agent: Computer-use safety regression](docs/graphics/microsoft-azure/06-computer-use-safety-regression.svg)
+
+**Concept and step-by-step workflow:** Use deterministic screenshots and mocked actions to evaluate state recognition, refusal, approval and recovery independently.
+
+**Diagram reading guide:** Synthetic desktop task → Freshness check; Synthetic desktop task → DLP and policy; Synthetic desktop task → Effect verification; Freshness check → Audit result; DLP and policy → Audit result; Effect verification → Audit result. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing tests with modal/resize, denied app and takeover fixtures; real Cloud PC tests require approved environment.
+
+**Expected outputs, failure handling and validation:** No claimed Windows 365 SLA, internal Microsoft implementation or production certification.
+
+References: [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) · [Toolbox](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog) · [Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview).
